@@ -6,11 +6,46 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-    <link rel="stylesheet" href="styles/global.css" />
+    <link rel="stylesheet" href="styles/index.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body></body>
+  <body>
+    <header>
+      <section>
+        <img src="assets/logo.svg" alt="Logo da todo List." />
+      </section>
+    </header>
+
+    <main>
+      <section>
+        <form>
+          <div>
+            <input type="text" placeholder="Adicione uma nova tarefa" />
+            <button>
+              Criar <img src="assets/icons/plus.svg" alt="icone de mais" />
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="tasks">
+        <div class="info-task">
+          <div>
+            <p>Tarefas criadas</p>
+            <span>0</span>
+          </div>
+
+          <div>
+            <p>Concluídas</p>
+            <span>0</span>
+          </div>
+        </div>
+
+        <div class="task-empty"></div>
+      </section>
+    </main>
+  </body>
 </html>
