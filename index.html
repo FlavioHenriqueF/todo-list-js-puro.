@@ -23,7 +23,11 @@
       <section>
         <form>
           <div>
-            <input type="text" placeholder="Adicione uma nova tarefa" />
+            <input
+              type="text"
+              id="task-input"
+              placeholder="Adicione uma nova tarefa"
+            />
             <button>
               Criar <img src="assets/icons/plus.svg" alt="icone de mais" />
             </button>
@@ -31,11 +35,11 @@
         </form>
       </section>
 
-      <section class="tasks">
-        <div class="info-task">
+      <section class="tasks-container" id="tasks-container">
+        <div class="info-task" id="info-task">
           <div>
             <p>Tarefas criadas</p>
-            <span>0</span>
+            <span id="counter-tasks-created">0</span>
           </div>
 
           <div>
@@ -44,8 +48,33 @@
           </div>
         </div>
 
-        <div class="task-empty"></div>
+        <div class="task-empty" id="task-empty">
+          <div id="task-empty-message" class="hidden-content">
+            <img src="assets/icons/clipboard.svg" />
+            <div>
+              <h1>Você ainda não tem tarefas cadastradas</h1>
+              <p>Crie tarefas e organize seus itens a fazer</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- <div class="tasks">
+          <div class="checkbox-content">
+            <div class="checkbox-image"></div>
+            <input type="checkbox" class="checkbox" />
+          </div>
+
+          <div class="task-details-container">
+            <p>initial-scale</p>
+          </div>
+
+          <button>
+            <span></span>
+          </button>
+        </div> -->
       </section>
     </main>
+
+    <script src="script.js"></script>
   </body>
 </html>

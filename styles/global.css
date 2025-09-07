@@ -53,3 +53,12 @@ input:focus,
 button:focus {
   outline: 0.1rem solid var(--purple-dark);
 }
+
+.hidden-content {
+  display: none;
+}
+
+.task-info {
+  color: var(--gray-300);
+  text-decoration: line-through;
+}

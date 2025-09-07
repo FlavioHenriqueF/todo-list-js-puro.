@@ -1,4 +1,4 @@
-.tasks {
+.tasks-container {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -42,10 +42,120 @@
   }
 
   & .task-empty {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    & #task-empty-message {
+      width: 38.75rem;
+
+      padding: 4rem 1.5rem;
+
+      color: var(--gray-300);
+
+      text-align: center;
+      align-items: center;
+
+      border-top: 1px solid var(--gray-400);
+      border-top-left-radius: 0.5rem;
+      border-top-right-radius: 0.5rem;
+
+      & h1 {
+        font-size: var(--text-normal);
+        margin-top: 1rem;
+      }
+    }
+  }
+
+  & .tasks {
     width: 38.75rem;
-    height: 244px;
-    border-top: 1px solid var(--gray-400);
-    border-top-left-radius: 0.5rem;
-    border-top-right-radius: 0.5rem;
+
+    display: flex;
+    align-items: self-start;
+    justify-content: space-between;
+
+    margin-bottom: 0.75rem;
+
+    padding: 1rem;
+    gap: 0.75rem;
+    background-color: var(--gray-500);
+    border-radius: 8px;
+
+    & .task-details-container {
+      display: flex;
+      flex: 1;
+    }
+
+    & p {
+      font-size: var(--text-sm);
+    }
+
+    .checkbox-content {
+      position: relative;
+
+      & .checkbox {
+        all: unset;
+        height: 1.5rem;
+        width: 1.5rem;
+        position: absolute;
+        top: 1px;
+      }
+
+      & .checkbox-image {
+        background-image: url(/assets/icons/unchecked.svg);
+        width: 1.5rem;
+        height: 1.5rem;
+
+        transition: background-image 0.3s ease;
+      }
+
+      &:hover {
+        & .checkbox-image {
+          background-image: url(/assets/icons/unchecked-hover.svg);
+          width: 1.5rem;
+          height: 1.5rem;
+
+          transition: background-image 0.3s ease;
+        }
+      }
+
+      &:has(:checked) .checkbox-image {
+        background-image: url(/assets/icons/checked.svg);
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+
+      &:has(:checked):hover .checkbox-image {
+        background-image: url(/assets/icons/checked-hover.svg);
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+    }
+
+    & button {
+      all: unset;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+
+      & span {
+        background-image: url(/assets/icons/trash.svg);
+        width: 1.5rem;
+        height: 1.5rem;
+        transition: background-image 0.3s ease;
+      }
+
+      &:hover {
+        & span {
+          background-image: url(/assets/icons/trash-hover.svg);
+          width: 1.5rem;
+          height: 1.5rem;
+          transition: background-image 0.3s ease;
+        }
+      }
+    }
   }
 }
