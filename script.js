@@ -14,12 +14,12 @@ form.addEventListener("submit", (event) => {
     alert("Por favor digite uma nova tarefa.");
   } else {
     tasks.push(newTask);
-    handleCreateTask(tasks);
+    handleCreateTask(tasks, tasks.length);
     tasksCreatedsCounter.textContent = tasks.length;
   }
 });
 
-function handleCreateTask(tasksInfo) {
+function handleCreateTask(tasksInfo, countTasks) {
   // Cria o container onde todas as tarefas ficarão.
   const tasks = document.createElement("div");
   tasks.classList.add("tasks");
@@ -67,9 +67,18 @@ function handleCreateTask(tasksInfo) {
   deleteTask.append(buttonImageSpan);
 
   // Responsavel por exibir qual foi a nova tarefa adicionada.
-  tasksInfo.forEach((item) => {
-    taskDetails.textContent = item;
+  tasksInfo.forEach((task) => {
+    taskDetails.textContent = task;
   });
 
-  console.log(tasksInfo);
+  deleteTask.addEventListener("click", () => {
+    handleDeleteTask(countTasks, tasks);
+  });
+}
+
+// Quando chamada ao ser ativado o evento 'click' no botao delete, a tarefa e imediatamente delatada.
+function handleDeleteTask(deleteTaskPosition, tasksContainer) {
+  tasks.splice(deleteTaskPosition - 1, 1);
+  tasksContainer.remove();
+  tasksCreatedsCounter.textContent = tasks.length;
 }
